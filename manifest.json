@@ -1,0 +1,10 @@
+{
+	"id": "evergreen-toolbar",
+	"name": "Evergreen Toolbar",
+	"version": "1.3.0",
+	"minAppVersion": "1.5.7",
+	"description": "A fixed formatting toolbar inspired by the Evernote editor, for writing notes with clicks instead of Markdown: text colors, highlights, headings and lists. Imports Evernote files (ENEX) and keeps their colors.",
+	"author": "JOHNMEDIA",
+	"isDesktopOnly": false,
+	"authorUrl": "https://johnmedia.de"
+}

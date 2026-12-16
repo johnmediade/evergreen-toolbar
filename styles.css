@@ -1,0 +1,267 @@
+/* Evergreen Toolbar. Nutzt nur Farben und Maße des Obsidian-Designs, damit hell und dunkel passen. */
+.evl-leiste {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px 0;
+	padding: 4px var(--size-4-2);
+	border-bottom: 1px solid var(--background-modifier-border);
+	background-color: var(--background-primary);
+	flex: 0 0 auto;
+}
+.evl-leiste.evl-aus {
+	display: none;
+}
+.evl-gruppe {
+	display: flex;
+	align-items: center;
+	gap: 0;
+	padding: 0 4px;
+	border-inline-end: 1px solid var(--background-modifier-border);
+}
+.evl-gruppe:last-child {
+	border-inline-end: none;
+}
+.evl-knopf {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 28px;
+	height: 30px;
+	padding: 0 5px;
+	color: var(--text-normal);
+}
+.evl-knopf:focus-visible {
+	box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+}
+.evl-breit {
+	gap: 2px;
+	padding: 0 6px;
+}
+.evl-aa {
+	font-weight: var(--font-semibold);
+	font-size: var(--font-ui-medium);
+}
+.evl-pfeil,
+.evl-pfeilknopf {
+	--icon-size: 14px;
+	color: var(--text-muted);
+}
+.evl-pfeil {
+	display: flex;
+}
+.evl-paar {
+	display: flex;
+	align-items: center;
+}
+.evl-pfeilknopf {
+	min-width: 18px;
+	padding: 0 2px;
+}
+.evl-farbknopf {
+	padding-bottom: 5px;
+}
+.evl-strich {
+	position: absolute;
+	left: 6px;
+	right: 6px;
+	bottom: 3px;
+	height: 4px;
+	border-radius: 2px;
+	border: 1px solid var(--background-modifier-border);
+}
+.evl-palette {
+	position: fixed;
+	z-index: var(--layer-menu);
+	padding: 8px;
+	width: max-content;
+}
+.evl-raster {
+	display: grid;
+	grid-template-columns: repeat(5, 28px);
+	gap: 6px;
+}
+.evl-muster {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	border: 1px solid var(--background-modifier-border);
+	flex: 0 0 auto;
+}
+.evl-wahl {
+	cursor: var(--cursor);
+}
+.evl-wahl:hover,
+.evl-wahl:focus-visible {
+	box-shadow: 0 0 0 2px var(--background-primary), 0 0 0 4px var(--text-muted);
+	outline: none;
+}
+.evl-wahl.evl-aktiv {
+	box-shadow: 0 0 0 2px var(--background-primary), 0 0 0 4px var(--interactive-accent);
+}
+.evl-ohne {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-top: 8px;
+	padding: 4px 6px;
+	border-radius: var(--radius-s);
+	font-size: var(--font-ui-small);
+	cursor: var(--cursor);
+}
+.evl-ohne:hover,
+.evl-ohne:focus-visible {
+	background-color: var(--background-modifier-hover);
+	outline: none;
+}
+.evl-ohne .svg-icon {
+	--icon-size: 16px;
+}
+.evl-fenster-liste {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+	gap: 8px;
+}
+.evl-fenster-knopf {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 10px;
+	height: auto;
+	min-height: 44px;
+	padding: 6px 10px;
+	white-space: normal;
+	text-align: start;
+}
+.evl-muster-leer {
+	border-style: dashed;
+	color: var(--text-muted);
+}
+.evl-farbzeile .setting-item-info {
+	display: none;
+}
+.evl-farbzeile .setting-item-control {
+	justify-content: flex-start;
+	flex: 1 1 auto;
+}
+.evl-import-stand {
+	margin: var(--size-4-3) 0;
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+/* Marker im Schreibmodus wie in der Leseansicht abrunden */
+.markdown-source-view.mod-cm6 .evl-marker {
+	border-radius: 3px;
+	padding: 1px 0;
+}
+
+/* Aktive Knöpfe: zeigt, was an der Schreibmarke gilt */
+.evl-knopf.is-active {
+	background-color: var(--background-modifier-active-hover, var(--background-modifier-hover));
+	color: var(--text-accent);
+}
+.evl-wort {
+	font-size: var(--font-ui-small);
+	margin-inline-start: 4px;
+}
+.evl-einfuegen-knopf {
+	color: var(--text-normal);
+}
+/* Menü Einfügen */
+.evl-palette.evl-einfuegen {
+	display: flex;
+	flex-direction: column;
+	width: 336px;
+	padding: 6px;
+}
+.evl-bausteine {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 2px;
+	padding-bottom: 6px;
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+.evl-baustein {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 8px;
+	border-radius: var(--radius-s);
+	font-size: var(--font-ui-small);
+	cursor: var(--cursor);
+}
+.evl-baustein:hover,
+.evl-baustein:focus-visible {
+	background-color: var(--background-modifier-hover);
+	outline: none;
+}
+.evl-baustein-icon {
+	display: flex;
+	color: var(--text-muted);
+	--icon-size: 16px;
+}
+.evl-emojis {
+	overflow-y: auto;
+	min-height: 0;
+	padding: 2px 2px 4px;
+}
+.evl-emoji-titel {
+	margin: 8px 4px 2px;
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+}
+.evl-emoji-raster {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(32px, 1fr));
+}
+.evl-emoji {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 32px;
+	font-size: 20px;
+	line-height: 1;
+	border-radius: var(--radius-s);
+	cursor: var(--cursor);
+}
+.evl-emoji:hover,
+.evl-emoji:focus-visible {
+	background-color: var(--background-modifier-hover);
+	outline: none;
+}
+.modal .evl-einfuegen .evl-emoji-raster {
+	grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+}
+.modal .evl-einfuegen .evl-emoji {
+	height: 44px;
+	font-size: 26px;
+}
+.modal .evl-einfuegen .evl-baustein {
+	min-height: 44px;
+	font-size: var(--font-ui-medium);
+}
+/* Schmale Fenster: das Wort „Einfügen“ weglassen, damit die Leiste einzeilig bleibt (Tooltip nennt es weiter) */
+.evl-leiste {
+	container-type: inline-size;
+}
+@container (max-width: 740px) {
+	.evl-wort {
+		display: none;
+	}
+}
+
+/* Emoji-Suche */
+.evl-suche {
+	width: 100%;
+	margin: 8px 0 0;
+	flex: 0 0 auto;
+}
+.evl-emoji-leer {
+	padding: 16px 8px;
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
